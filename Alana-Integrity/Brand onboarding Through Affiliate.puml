@@ -1,0 +1,31 @@
+@startuml
+
+'https://plantuml.com/sequence-diagram
+title "Brand On-Boarding to Alana"
+hide footbox
+autonumber
+participant Brand as BR
+
+participant Affilate as AF
+participant Alana as AL
+
+
+group#blue #LightBlue <color:white>Bringing Brand Onboard</color>
+    BR -> AL : We want to extend our reach in a trusted way
+    note right: Okay
+    BR <- AL : Do you have an affiliate?
+    note left: Sure Do
+    BR -> AL : Affiliate Name
+    AL -> AF : Brand want us to distribute for them
+    note left: Okay
+    AF -> AL : Our Monster Catalogue (Brand, Category, Item, Price, <color:red>Vendor URL</color>)
+    note right
+Merge Only Brand details
+from Affiliate catalogue
+into the Alana catalogue
+    end note
+    AF -> AL : Here is Your Sales Token (ST-Alana)
+
+    AL -> AF : Thank you
+end
+@enduml

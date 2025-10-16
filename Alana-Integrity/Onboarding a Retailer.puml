@@ -1,0 +1,19 @@
+@startuml
+
+'https://plantuml.com/sequence-diagram
+title "On-Boarding a Retailer into Alana"
+hide footbox
+autonumber
+participant Alana as AL
+participant Retailer as RT
+
+group#chartreuse #yellowgreen <color:magenta>Retailer Onboarding</color>
+AL <- RT : I want to sell authentic products through Alana
+note left: Okay
+AL -> RT : Please Give me your catalogue
+
+AL <- RT : Catalogue (Category, Brand, Item, Price, Store-Item URL)
+note left: Merge into master catalogue
+end
+
+@enduml

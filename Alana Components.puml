@@ -1,0 +1,51 @@
+@startuml
+'https://plantuml.com/deployment-diagram
+
+database "Alana\nProduct Store" as APS #forestgreen;line:lime;line.bold;text:white
+database "Integrity Store\nBrand Data" as IS #lightblue;line:blue;line.bold
+database "Integrity\nRetailer Store" as IRS  #lightgreen;line:green;line.bold
+database "App-provider\nStore" as Apps #thistle;line:DarkViolet;line.bold
+
+hexagon "Master\nIndex" as MI #salmon
+
+cloud "Affiliate\nNetworks" as AN #gold;line:black
+
+node "Load Scripts" as LS #salmon
+
+collections "A-Grade\nRetailers" as AGR #gold
+
+component "Back End" as BE #salmon
+
+rectangle "API" as API #salmon
+
+agent "Alana-DS" as ADS #forestgreen;line:lime;line.bold;text:white
+
+collections "App-providers" as exp #thistle;text:DarkViolet;line:DarkViolet;line.dashed
+
+collections "Brands" as BR #lightblue;line:blue;line.dashed;text:blue
+collections "Retailers" as RTS #lightgreen;line:green;line.dashed;text:green
+
+file Categories as cat #salmon
+
+AGR -up-> AN #red : Vendor
+AN -left-> LS #red;line.dotted : Publish
+LS -down-> APS : Load Data
+
+BR -[#blue,dotted]down-> IS : <color #blue>Push</color>\n<color #blue>Brand Data</color>
+IS -right-> APS : Push Data
+
+RTS -[#green,dotted]down-> IRS :<color #green>Push</color>\n<color #green>Brand Data</color>
+BE <-up-> IS : Query\nResponse
+BE <-up-> IRS : Query\nResponse
+
+MI <-up-> APS : Query
+BE <-right-> MI : Interrogate
+MI <-right- cat
+BE -left-> Apps : Check\nCategories
+
+BE<-down-> API
+
+ADS <-right-> API : Unlimited\nQuery
+exp <-left-> API : Limited\nQuery
+
+@enduml

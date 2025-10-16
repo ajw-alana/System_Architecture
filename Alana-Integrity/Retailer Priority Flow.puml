@@ -1,0 +1,38 @@
+@startuml
+
+'https://plantuml.com/sequence-diagram
+title "Brand On-Boarding to Alana"
+hide footbox
+autonumber
+participant "Master\nCatalogue" as MC
+participant Alana as AL
+participant "Retailers\n(Data Store)" as RT
+participant "App-provider" as AP
+
+group#chartreuse #yellowgreen <color:magenta>Standard App-provider Query</color>
+AL <- AP : Query (**App-AQC**, Category, Brand, etc)
+
+MC <- AL : Category, Brand, etc
+note left: Search DB
+MC -> AL : Items, Prices Authorized Retailers and URLs
+
+end
+
+group#blue #LightBlue <color:white>Prioritize Retailers</color>
+    AL -> RT : Query (Category, Brand, Items, price)
+    note right
+        Search for Retailers
+        Matching those Details
+    end note
+    AL <- RT : List of Retailer and URLs
+    AL -> AP : List or Retailers, Price, and URls
+    note left
+        Exclude any Retailers Not
+        in Authorized list from
+        Master Catalogue
+        Put Remaining Retailers
+        from Retail Search at the Top
+        Of the List returned to App-provider
+    end note
+end
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+
+'https://plantuml.com/sequence-diagram
+title "Brand On-Boarding Directly to Alana"
+hide footbox
+autonumber
+participant Brand as BR
+
+participant Alana as AF
+
+
+group#chartreuse #yellowgreen <color:magenta>Brand to Alana</color>
+BR -> AF : Please sell all my stuff for me?
+note right: Okay
+BR <- AF : Please Give me your catalogue
+note left: Okay
+BR -> AF : Monster Catalogue (Who can sell what to whom and how much)
+note right: Merge into master catalogue
+BR <-AF : Got it!
+end
+
+
+@enduml

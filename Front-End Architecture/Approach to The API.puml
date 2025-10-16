@@ -1,0 +1,50 @@
+@startuml
+'https://plantuml.com/deployment-diagram
+
+database "Alana User DB\nor\nOAUTH to External Identity Provider" as AUDB #bisque;line.bold
+
+database "App-provider\nDatabase" as Apps #thistle;line:DarkViolet;line.bold
+
+agent "WebBrowser" as WDS #dodgerblue;line:blue;line.bold;text:white
+agent "Mobile-DS\nApp" as MDS #forestgreen;line:lime;line.bold;text:white
+
+collections "Third-Party\nApp-providers" as exp #thistle;text:DarkViolet;line:DarkViolet;line.dashed
+
+component "Back End" as BE #forestgreen;line:lime;line.bold;text:white
+
+rectangle "Common API" as API #forestgreen;line:lime;line.bold;text:white
+
+component "Alana Web-DS\nApp provider" as AWAP #forestgreen;line:lime;line.bold;text:white {
+ component "Alana Web Front-End\nCode" as AFEC
+ component "Alana-DS\nWeb-Server" as WS
+ rectangle "API\nLibrary" as WAPI #thistle;text:DarkViolet;line:DarkViolet;
+ rectangle "Auth\nLibrary" as WAL #darkgoldenrod;text:Midnightblue;line:DarkViolet;
+}
+
+WDS -left-> WS
+WS <--> AFEC
+AFEC <-left-> WAPI
+AFEC <--> WAL
+WAL --> AUDB : Authenticate
+WAPI <-->  API : <color #DarkViolet>Web-Auth-Token\n<color #DarkViolet>Query
+
+component "Alana Mobile-DS\nApp provider" as AMAP #forestgreen;line:lime;line.bold;text:white {
+ component "Alana Mobile Front-End\nCode" as AMFEC
+ rectangle "API\nLibrary" as MWAPI #thistle;text:DarkViolet;line:DarkViolet;
+ rectangle "Auth\nLibrary" as MWAL #darkgoldenrod;text:Midnightblue;line:DarkViolet;
+}
+
+
+MDS --> AMFEC
+AMFEC <-left-> MWAL
+AMFEC <--> MWAPI
+MWAL -left-> AUDB : Authenticate
+
+
+MWAPI <--> API : <color #DarkViolet>Mobile-Auth-Token\n<color #DarkViolet>Query
+
+exp -right-> API : <color #DarkViolet>App-Auth-Token\n<color #DarkViolet>Limited Query
+
+API -right-> Apps : <color #DarkViolet>Authenticate\n<color #DarkViolet>App-Provider
+API --> BE : Query
+@enduml

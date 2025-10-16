@@ -1,0 +1,87 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+title "Authorized Brand Sale Through Affiliate"
+hide footbox
+autonumber
+participant Brand as BR
+participant Affilate as AF
+participant "Master\nCatalogue" as MC
+participant Alana as AL
+participant "Retailer\n(Data Store" as RDS
+participant "App Provider" as AP
+participant "App User" as AU
+participant "Retailer" as RL
+
+
+group#green #lightgreen <color:white>Alana Search</color>
+    AU -> AP : Show me {Category-A, Brand-B, Item-I}
+    AP -> AL : Search For {Category-A, Brand-B, Item-I}
+
+    group#darkorange #orange Brand Validation
+        AL -> MC : {Category-A, Brand-B, Item-I}
+        note left
+        Check retailers
+        end note
+
+        MC -> AL : Valid {Retailers, Brand-B, Item-I, Price-P}
+     end
+     group#blue #skyblue <color:white>Retailer Validation</color>
+        AL -> RDS : {Brand-B, Item-I, Price-P}
+        note right
+            Return Retailer Set Where
+               Brand == Brand-B
+               Item == Item-I
+               Price == Price-P
+        end note
+        AL <- RDS : Retailers, URLs, Brand-B, Item-I, Price-P
+        note left
+            Exclude where RDS.Retailer NOT IN Brand.Valid.Retailer
+            Prioritize Brand.Valid.Retailer based on RDS.Retailer
+        end note
+
+    end
+
+    AL -> AP : Ordered Retailer List + {ST-Alana, App-AST}
+
+    AP -> AU : Ordered Retailer List + {ST-Alana, App-AST}
+end
+
+group#red #salmon <color:white>Purchase</color>
+    AU -> AF : **Purchase Item at $100**\n{ST-Alana, App-AST}\nRedirected Based **Something**
+        note right
+            Users looks through Retailer List
+            Selects the one they like
+            Clicks on Link and Goes
+            to Item in Retailers Online Store
+        end note
+    AF -> RL : Redirect based on URL **Somehow {Webhook Callback}**
+    note left
+        Create Sale Tracking ID Record
+            ST-Alana
+            App-AST
+            Webhook Callback
+    end note
+    note right: Customer Makes Purchase
+end
+
+group#deeppink #lightpink <color:white>Commissions</color>
+    RL -> AF : Webhook {}Order-ID, Sale Amount = $100, Commissionable Total =$15}
+    note left: Sale Pending
+
+    BR <- RL : Item Pay on Sale = $50
+    note right: No Return of Item
+
+    AF <- RL : Pay Affiliate Commission = $15
+    note left: Affiliate Keeps $5
+
+    AF -> AL : Pay Alana Commission =$10 + {**App-AST**}
+
+    AL -> AP : Pay Commission = $3
+    note left
+        Alana keeps $7
+        Alana pays $3 to App-provider
+    end note
+end
+
+
+@enduml

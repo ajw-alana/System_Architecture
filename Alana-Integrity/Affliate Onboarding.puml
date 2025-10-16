@@ -1,0 +1,73 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+title "Authorized Brand Sale Through Affiliate"
+hide footbox
+autonumber
+participant Brand as BR
+participant Affilate as AF
+participant Alana as AL
+
+participant "App Provider" as AP
+participant "App User" as AU
+participant "Retailer" as RL
+group#blue #LightBlue <color:white>Setup</color>
+    BR -> AL : Affilate Name
+    AL -> AF : Get Token
+    AF -> AL : Token-A
+end
+
+group#green #lightgreen <color:white>Alana Search</color>
+    AU -> AP : Show Me Stuff
+    AP -> AL : Get Stuff
+    note left
+    Lookup Stuff
+    Get Retailers for Stuff
+    Ordered by Brands
+    end note
+    group#darkorange #orange Brand Validation
+        AL -> BR : Retailer List for Brand+Items
+        note right
+        Check retailers
+        end note
+
+        BR -> AL : Valid List of Retailers
+    end
+
+    AL -> AP : Retailer List +\n{Token-A, Sub-A}
+
+    AP -> AU : Retailer List +\n{Token-A, Sub-A}
+end
+
+group#red #salmon <color:white>Purchase</color>
+    AU -> RL : **Purchase Item at $10**\n{Token-A, Sub-A}
+end
+
+group#deeppink #lightpink <color:white>Commissions</color>
+    RL -> AF : Item $5\n{Token-A, Sub-A}
+    note right
+        **Retailer Keeps $5**
+        //Pays $5 to Affiliate//
+    end note
+
+    AF -> BR : Item $1
+    note left
+        //Affiliate Pays//
+        //Brand $1//
+    end note
+    AF -> AL : Item $2\n{Sub-A}
+    note left
+        Affilate Pays //Alana $2//
+        **Affiliate Keeps $2**
+    end note
+    AL -> AP : Item $1
+    note left
+        Alana Pays //App Provider $1//
+        **Alana Keeps $1**
+    end note
+end
+Legend
+ **Token-A** :- Token provided to Alana by Affiliate for Payment Tracking
+ **Sub-A**     :- Token provided by Alana to App Provider for Payment Tracking
+endLegend
+
+@enduml

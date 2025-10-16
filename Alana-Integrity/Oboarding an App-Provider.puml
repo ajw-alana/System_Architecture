@@ -1,0 +1,31 @@
+@startuml
+
+'https://plantuml.com/sequence-diagram
+title "On-Boarding an App-provider"
+hide footbox
+autonumber
+participant Alana as AL
+participant "App-provider" as AP
+
+
+
+group#chartreuse #yellowgreen <color:magenta>Onboarding App-provider</color>
+AL <- AP : We want to sell authentic product
+note left: Okay
+AL -> AP : Here is our API
+note right: Implement Query to API
+AL <- AP : Here are the categories of product that we want to sell\n and our Bank Account Deposit Details
+AL -> AP : Query Credentials (**App-AQC**), Alana Sales Token (**App-AST**)
+note left
+Create App-provider Account
+Store Bank Account Deposit Details
+Store Allowed Query Categories
+Create Query Credentials (**App-AQC**)
+Store APP-AQC
+Create Alana Sales Token (**App-AST**)
+Store App-AST
+end note
+AL <- AP : Cool! Thanks
+end
+
+@enduml

@@ -1,0 +1,57 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+title "Authorized Brand Sale Through Affiliate"
+hide footbox
+autonumber
+participant "Consumer" as CON
+participant "Web Browser" as WB
+participant "Alana-DS\nWeb-Server" as ADWS
+participant "Alana Web\nFront-End Code" as AFEWC
+participant "API Library" as APIL
+participant "Authentication\nLibrary" as AAL
+participant "Alana User DB" as AUDB
+participant "Common API" as ACA
+participant "App-provider\nDatabase" as APDB
+participant "Alana\nBack-End" as BE
+
+group#blue #LightBlue <color:white>Login</color>
+    CON -> WB : Go to GetAlana.com
+    WB -> ADWS : Get Home Page
+    ADWS -> AFEWC : Give Login Page
+    AFEWC -> ADWS : Login Page
+    ADWS -> WB : Login Page
+    CON -> WB : Username/Password
+    WB -> ADWS : Username/Password
+    ADWS -> AFEWC : Username/Password
+    AFEWC -> AAL : Username/Password
+    AAL -> AUDB : Username/Password
+    AUDB -> AAL : Success
+    AAL -> AFEWC : Success
+    AFEWC -> ADWS : Home Shopping Page
+    ADWS -> WB : Home Shopping Page
+end
+autonumber
+group#green #lightgreen <color:white>Alana User Search</color>
+    CON -> WB : Department X, Section Y, Items[A,B,C]
+    WB -> ADWS : Department X, Section Y, Items[A,B,C]
+    ADWS -> AFEWC : Department X, Section Y, Items[A,B,C]
+    AFEWC -> APIL : Department X, Section Y, Items[A,B,C]
+    APIL -> ACA : D/S[X,Y], Items[A,B,C],**App-AQC**
+end
+autonumber
+group#red #salmon <color:white>App-provider Validation</color>
+    ACA -> APDB : **App-AQC**, Dep=X, Sec=Y
+    note right : Check Token validity\nAllowed Search\nDpe=X, Sec=Y
+    APDB -> ACA : Okay
+end
+autonumber
+group#deeppink #lightpink <color:white>Query to Back-End</color>
+    ACA -> BE : Department X, Section Y, Items[A,B,C]
+    BE -> ACA : Department, Section, Items, Stores, Prices
+    ACA -> APIL : Department, Section, Items, Stores, Prices
+    APIL -> AFEWC : Department, Section, Items, Stores, Prices
+    AFEWC -> ADWS : Formatted page with results
+    ADWS -> WB : Formatted page with results
+end
+
+@enduml
